@@ -1,0 +1,167 @@
+{
+  "A 长稳定冲突段(不跨截止)": {
+    "batch": {
+      "last_round": 100000,
+      "timed_out": false,
+      "takeover_round": null,
+      "old_exit_actual": null,
+      "batch_ssa_calls": 3,
+      "batch_wall_seconds": 0.001,
+      "trace_current_kib": 5.9,
+      "trace_peak_kib": 7.2,
+      "history": {
+        "logical_rounds": 100000,
+        "segments": 3,
+        "compressed_runs": 2,
+        "stored_record_templates": 3,
+        "stored_json_bytes": 2940,
+        "expanded_json_bytes": 102288493,
+        "compression_ratio": 34792.0
+      },
+      "segment_summary": [
+        {
+          "lo": 1,
+          "hi": 2,
+          "rounds": 2,
+          "compressed": true
+        },
+        {
+          "lo": 3,
+          "hi": 3,
+          "rounds": 1,
+          "compressed": false
+        },
+        {
+          "lo": 4,
+          "hi": 100000,
+          "rounds": 99997,
+          "compressed": true
+        }
+      ]
+    },
+    "naive_single_step": {
+      "naive_ssa_calls": 100000,
+      "naive_wall_seconds": 9.369,
+      "naive_trace_current_kib": 318702.4,
+      "naive_trace_peak_kib": 318702.8,
+      "naive_history_json_bytes": 105666284,
+      "naive_history_records": 100000
+    }
+  },
+  "B 中段跨逾期截止(deadline=50000)": {
+    "batch": {
+      "last_round": 100000,
+      "timed_out": true,
+      "takeover_round": null,
+      "old_exit_actual": null,
+      "batch_ssa_calls": 4,
+      "batch_wall_seconds": 0.0,
+      "trace_current_kib": 8.6,
+      "trace_peak_kib": 9.6,
+      "history": {
+        "logical_rounds": 100000,
+        "segments": 5,
+        "compressed_runs": 3,
+        "stored_record_templates": 5,
+        "stored_json_bytes": 4811,
+        "expanded_json_bytes": 77588747,
+        "compression_ratio": 16127.36
+      },
+      "segment_summary": [
+        {
+          "lo": 1,
+          "hi": 2,
+          "rounds": 2,
+          "compressed": true
+        },
+        {
+          "lo": 3,
+          "hi": 3,
+          "rounds": 1,
+          "compressed": false
+        },
+        {
+          "lo": 4,
+          "hi": 49999,
+          "rounds": 49996,
+          "compressed": true
+        },
+        {
+          "lo": 50000,
+          "hi": 50000,
+          "rounds": 1,
+          "compressed": false
+        },
+        {
+          "lo": 50001,
+          "hi": 100000,
+          "rounds": 50000,
+          "compressed": true
+        }
+      ]
+    },
+    "naive_single_step": {
+      "naive_ssa_calls": 50000,
+      "naive_wall_seconds": 6.868,
+      "naive_trace_current_kib": 261378.6,
+      "naive_trace_peak_kib": 261378.8,
+      "naive_history_json_bytes": 80966538,
+      "naive_history_records": 100000
+    }
+  },
+  "C 强制接管后长稳定(exit=10)": {
+    "batch": {
+      "last_round": 100000,
+      "timed_out": false,
+      "takeover_round": 1,
+      "old_exit_actual": 10,
+      "batch_ssa_calls": 5,
+      "batch_wall_seconds": 0.001,
+      "trace_current_kib": 7.7,
+      "trace_peak_kib": 9.0,
+      "history": {
+        "logical_rounds": 100000,
+        "segments": 4,
+        "compressed_runs": 2,
+        "stored_record_templates": 4,
+        "stored_json_bytes": 3534,
+        "expanded_json_bytes": 77889361,
+        "compression_ratio": 22040.0
+      },
+      "segment_summary": [
+        {
+          "lo": 1,
+          "hi": 1,
+          "rounds": 1,
+          "compressed": false
+        },
+        {
+          "lo": 2,
+          "hi": 9,
+          "rounds": 8,
+          "compressed": true
+        },
+        {
+          "lo": 10,
+          "hi": 10,
+          "rounds": 1,
+          "compressed": false
+        },
+        {
+          "lo": 11,
+          "hi": 100000,
+          "rounds": 99990,
+          "compressed": true
+        }
+      ]
+    },
+    "naive_single_step": {
+      "naive_ssa_calls": 100001,
+      "naive_wall_seconds": 10.466,
+      "naive_trace_current_kib": 286086.4,
+      "naive_trace_peak_kib": 286086.8,
+      "naive_history_json_bytes": 81267152,
+      "naive_history_records": 100000
+    }
+  }
+}

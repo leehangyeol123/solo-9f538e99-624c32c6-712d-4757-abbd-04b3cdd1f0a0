@@ -41,6 +41,9 @@ class SSAEngine:
         self.values: dict[str, Any] = {}             # 字段路径 -> 当前有效值
         self.owners: dict[str, set[str]] = {}        # 字段路径 -> 管理方集合
         self.manifests: dict[str, dict[str, Any]] = {}  # manager -> 最近一次成功 apply 的 manifest
+        #: 实际进入 apply 状态机的调用次数（含被原子拒绝的调用）。
+        #: 批量快进只在边界轮/稳定段代表轮调用，长稳定段该计数应为 O(段数)。
+        self.apply_calls = 0
 
     # ------------------------------------------------------------------ 查询
     def effective(self, field_path: str, default: Any = None) -> Any:
@@ -59,6 +62,7 @@ class SSAEngine:
         - 与他方同值 -> 共管；
         - 上次声明而这次未声明的字段 -> 放弃管理权。
         """
+        self.apply_calls += 1
         prev = self.manifests.get(manager, {})
         relinquished = [
             f for f in prev
